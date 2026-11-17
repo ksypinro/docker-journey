@@ -1,0 +1,115 @@
+name: workshop-store
+x-app: &app
+  image: ${PILOT_IMAGE:-workshop-store:local}
+  build: .
+  read_only: true
+  tmpfs:
+    - /tmp:size=32m,mode=1777
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  init: true
+  pids_limit: 100
+  mem_limit: 256m
+  cpus: 0.5
+  restart: unless-stopped
+
+services:
+  catalog-db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: pilot_admin
+      POSTGRES_PASSWORD: admin_dev
+      POSTGRES_DB: catalog
+    volumes:
+      - catalog-data:/var/lib/postgresql/data
+      - ./sql/init-catalog.sql:/docker-entrypoint-initdb.d/10-role.sql:ro
+    networks: [catalog-data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U catalog_app -d catalog"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+    mem_limit: 256m
+  orders-db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: pilot_admin
+      POSTGRES_PASSWORD: admin_dev
+      POSTGRES_DB: orders
+    volumes:
+      - orders-data:/var/lib/postgresql/data
+      - ./sql/init-orders.sql:/docker-entrypoint-initdb.d/10-role.sql:ro
+    networks: [orders-data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U orders_app -d orders"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+    mem_limit: 256m
+  catalog-migrate:
+    <<: *app
+    restart: "no"
+    environment:
+      SERVICE: catalog
+      DATABASE_URL: postgresql://catalog_app:catalog_dev@catalog-db:5432/catalog
+    command: [python, -m, services.migrate]
+    networks: [catalog-data]
+    depends_on:
+      catalog-db: {condition: service_healthy}
+  orders-migrate:
+    <<: *app
+    restart: "no"
+    environment:
+      SERVICE: orders
+      DATABASE_URL: postgresql://orders_app:orders_dev@orders-db:5432/orders
+    command: [python, -m, services.migrate]
+    networks: [orders-data]
+    depends_on:
+      orders-db: {condition: service_healthy}
+  catalog:
+    <<: *app
+    environment:
+      DATABASE_URL: postgresql://catalog_app:catalog_dev@catalog-db:5432/catalog
+      ORDERS_URL: http://orders:8000
+    command: [gunicorn, --bind, '0.0.0.0:8000', --workers, '2', --access-logfile, '-', 'services.catalog.app:app']
+    networks: [app, catalog-data]
+    depends_on:
+      catalog-migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready',timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  orders:
+    <<: *app
+    environment:
+      DATABASE_URL: postgresql://orders_app:orders_dev@orders-db:5432/orders
+      CATALOG_URL: http://catalog:8000
+    command: [gunicorn, --bind, '0.0.0.0:8000', --workers, '2', --access-logfile, '-', 'services.orders.app:app']
+    networks: [app, orders-data]
+    depends_on:
+      orders-migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready',timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  client:
+    <<: *app
+    environment:
+      CATALOG_URL: http://catalog:8000
+      ORDERS_URL: http://orders:8000
+    command: [gunicorn, --bind, '0.0.0.0:8000', --workers, '2', --access-logfile, '-', 'client.app:app']
+    ports: ['127.0.0.1:${PILOT_PORT:-3000}:8000']
+    networks: [app]
+    depends_on:
+      catalog: {condition: service_healthy}
+      orders: {condition: service_healthy}
+
+networks:
+  app: {}
+  catalog-data: {internal: true}
+  orders-data: {internal: true}
+volumes:
+  catalog-data: {}
+  orders-data: {}

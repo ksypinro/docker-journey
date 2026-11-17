@@ -1,0 +1,256 @@
+[
+  {
+    "chapter": 11,
+    "sections": 34,
+    "diagrams": 12,
+    "shell_blocks_syntax_checked": 9,
+    "shared_content_matches": true,
+    "browser": [
+      {
+        "width": 1440,
+        "checks": [
+          {
+            "name": "one page title",
+            "pass": true
+          },
+          {
+            "name": "all section headings",
+            "pass": true
+          },
+          {
+            "name": "all section navigation links",
+            "pass": true
+          },
+          {
+            "name": "all outline links",
+            "pass": true
+          },
+          {
+            "name": "twelve architecture diagrams",
+            "pass": true
+          },
+          {
+            "name": "all section links resolve",
+            "pass": true
+          },
+          {
+            "name": "adjacent chapters",
+            "pass": true
+          },
+          {
+            "name": "dark theme",
+            "pass": true
+          },
+          {
+            "name": "menu opens",
+            "pass": true
+          },
+          {
+            "name": "section selection closes menu",
+            "pass": true
+          },
+          {
+            "name": "copy preserves listing",
+            "pass": true
+          },
+          {
+            "name": "no horizontal overflow",
+            "pass": true
+          },
+          {
+            "name": "no script errors",
+            "pass": true
+          }
+        ],
+        "errors": [],
+        "view": "desktop"
+      },
+      {
+        "width": 500,
+        "checks": [
+          {
+            "name": "one page title",
+            "pass": true
+          },
+          {
+            "name": "all section headings",
+            "pass": true
+          },
+          {
+            "name": "all section navigation links",
+            "pass": true
+          },
+          {
+            "name": "all outline links",
+            "pass": true
+          },
+          {
+            "name": "twelve architecture diagrams",
+            "pass": true
+          },
+          {
+            "name": "all section links resolve",
+            "pass": true
+          },
+          {
+            "name": "adjacent chapters",
+            "pass": true
+          },
+          {
+            "name": "dark theme",
+            "pass": true
+          },
+          {
+            "name": "menu opens",
+            "pass": true
+          },
+          {
+            "name": "section selection closes menu",
+            "pass": true
+          },
+          {
+            "name": "copy preserves listing",
+            "pass": true
+          },
+          {
+            "name": "no horizontal overflow",
+            "pass": true
+          },
+          {
+            "name": "no script errors",
+            "pass": true
+          }
+        ],
+        "errors": [],
+        "view": "mobile"
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "sections": 36,
+    "diagrams": 12,
+    "shell_blocks_syntax_checked": 9,
+    "shared_content_matches": true,
+    "browser": [
+      {
+        "width": 1440,
+        "checks": [
+          {
+            "name": "one page title",
+            "pass": true
+          },
+          {
+            "name": "all section headings",
+            "pass": true
+          },
+          {
+            "name": "all section navigation links",
+            "pass": true
+          },
+          {
+            "name": "all outline links",
+            "pass": true
+          },
+          {
+            "name": "twelve architecture diagrams",
+            "pass": true
+          },
+          {
+            "name": "all section links resolve",
+            "pass": true
+          },
+          {
+            "name": "adjacent chapters",
+            "pass": true
+          },
+          {
+            "name": "dark theme",
+            "pass": true
+          },
+          {
+            "name": "menu opens",
+            "pass": true
+          },
+          {
+            "name": "section selection closes menu",
+            "pass": true
+          },
+          {
+            "name": "copy preserves listing",
+            "pass": true
+          },
+          {
+            "name": "no horizontal overflow",
+            "pass": true
+          },
+          {
+            "name": "no script errors",
+            "pass": true
+          }
+        ],
+        "errors": [],
+        "view": "desktop"
+      },
+      {
+        "width": 500,
+        "checks": [
+          {
+            "name": "one page title",
+            "pass": true
+          },
+          {
+            "name": "all section headings",
+            "pass": true
+          },
+          {
+            "name": "all section navigation links",
+            "pass": true
+          },
+          {
+            "name": "all outline links",
+            "pass": true
+          },
+          {
+            "name": "twelve architecture diagrams",
+            "pass": true
+          },
+          {
+            "name": "all section links resolve",
+            "pass": true
+          },
+          {
+            "name": "adjacent chapters",
+            "pass": true
+          },
+          {
+            "name": "dark theme",
+            "pass": true
+          },
+          {
+            "name": "menu opens",
+            "pass": true
+          },
+          {
+            "name": "section selection closes menu",
+            "pass": true
+          },
+          {
+            "name": "copy preserves listing",
+            "pass": true
+          },
+          {
+            "name": "no horizontal overflow",
+            "pass": true
+          },
+          {
+            "name": "no script errors",
+            "pass": true
+          }
+        ],
+        "errors": [],
+        "view": "mobile"
+      }
+    ]
+  }
+]

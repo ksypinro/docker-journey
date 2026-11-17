@@ -1,0 +1,125 @@
+{
+  "sections": 28,
+  "diagrams": 7,
+  "shared_code_listings_match": true,
+  "browser": [
+    {
+      "width": 1440,
+      "checks": [
+        {
+          "name": "one page title",
+          "pass": true
+        },
+        {
+          "name": "28 section headings",
+          "pass": true
+        },
+        {
+          "name": "28 section navigation links",
+          "pass": true
+        },
+        {
+          "name": "28 outline links",
+          "pass": true
+        },
+        {
+          "name": "seven architecture diagrams",
+          "pass": true
+        },
+        {
+          "name": "all section links resolve",
+          "pass": true
+        },
+        {
+          "name": "adjacent chapters",
+          "pass": true
+        },
+        {
+          "name": "dark theme",
+          "pass": true
+        },
+        {
+          "name": "menu opens",
+          "pass": true
+        },
+        {
+          "name": "section selection closes menu",
+          "pass": true
+        },
+        {
+          "name": "copy preserves command",
+          "pass": true
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "no script errors",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "view": "desktop"
+    },
+    {
+      "width": 500,
+      "checks": [
+        {
+          "name": "one page title",
+          "pass": true
+        },
+        {
+          "name": "28 section headings",
+          "pass": true
+        },
+        {
+          "name": "28 section navigation links",
+          "pass": true
+        },
+        {
+          "name": "28 outline links",
+          "pass": true
+        },
+        {
+          "name": "seven architecture diagrams",
+          "pass": true
+        },
+        {
+          "name": "all section links resolve",
+          "pass": true
+        },
+        {
+          "name": "adjacent chapters",
+          "pass": true
+        },
+        {
+          "name": "dark theme",
+          "pass": true
+        },
+        {
+          "name": "menu opens",
+          "pass": true
+        },
+        {
+          "name": "section selection closes menu",
+          "pass": true
+        },
+        {
+          "name": "copy preserves command",
+          "pass": true
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "no script errors",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "view": "mobile"
+    }
+  ]
+}

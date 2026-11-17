@@ -1,0 +1,7 @@
+.venv*
+.state/
+backups/
+__pycache__/
+*.pyc
+.env
+native-export.*/

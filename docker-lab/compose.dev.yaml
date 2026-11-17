@@ -1,0 +1,5 @@
+services:
+  web:
+    volumes:
+      - ./app.py:/app/app.py:ro
+    command: ["gunicorn", "--bind=0.0.0.0:8080", "--reload", "--access-logfile=-", "--worker-tmp-dir=/tmp", "app:app"]

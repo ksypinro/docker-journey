@@ -1,0 +1,7 @@
+# Phase 2: host applications connect to containerized databases.
+# Use together with compose.yaml, explicitly selecting only the two DB services.
+services:
+  catalog-db:
+    ports: ['127.0.0.1:5433:5432']
+  orders-db:
+    ports: ['127.0.0.1:5434:5432']

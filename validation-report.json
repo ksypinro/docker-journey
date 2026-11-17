@@ -1,0 +1,261 @@
+{
+  "static": {
+    "unique_ids": 345,
+    "code_blocks": 86,
+    "internal_links": 265,
+    "external_assets": 0,
+    "embedded_archive_matches": true,
+    "source_listings_match": true
+  },
+  "browser": [
+    {
+      "width": 1440,
+      "checks": [
+        {
+          "name": "28 chapters",
+          "pass": true
+        },
+        {
+          "name": "28 navigation links",
+          "pass": true
+        },
+        {
+          "name": "offline lab download",
+          "pass": true
+        },
+        {
+          "name": "full text search",
+          "pass": true
+        },
+        {
+          "name": "empty search result",
+          "pass": true
+        },
+        {
+          "name": "search clear",
+          "pass": true
+        },
+        {
+          "name": "dark theme",
+          "pass": true
+        },
+        {
+          "name": "completion tracking",
+          "pass": true
+        },
+        {
+          "name": "cache dependency scenario",
+          "pass": true
+        },
+        {
+          "name": "cache base scenario",
+          "pass": true
+        },
+        {
+          "name": "quiz requires selection",
+          "pass": true
+        },
+        {
+          "name": "quiz rejects incorrect answer",
+          "pass": true
+        },
+        {
+          "name": "quiz accepts correct answer",
+          "pass": true
+        },
+        {
+          "name": "quiz score",
+          "pass": true
+        },
+        {
+          "name": "quiz resets",
+          "pass": true
+        },
+        {
+          "name": "mobile navigation toggle",
+          "pass": true
+        },
+        {
+          "name": "no page horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "no broken internal links",
+          "pass": true
+        },
+        {
+          "name": "no script errors",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "view": "desktop"
+    },
+    {
+      "width": 500,
+      "checks": [
+        {
+          "name": "28 chapters",
+          "pass": true
+        },
+        {
+          "name": "28 navigation links",
+          "pass": true
+        },
+        {
+          "name": "offline lab download",
+          "pass": true
+        },
+        {
+          "name": "full text search",
+          "pass": true
+        },
+        {
+          "name": "empty search result",
+          "pass": true
+        },
+        {
+          "name": "search clear",
+          "pass": true
+        },
+        {
+          "name": "dark theme",
+          "pass": true
+        },
+        {
+          "name": "completion tracking",
+          "pass": true
+        },
+        {
+          "name": "cache dependency scenario",
+          "pass": true
+        },
+        {
+          "name": "cache base scenario",
+          "pass": true
+        },
+        {
+          "name": "quiz requires selection",
+          "pass": true
+        },
+        {
+          "name": "quiz rejects incorrect answer",
+          "pass": true
+        },
+        {
+          "name": "quiz accepts correct answer",
+          "pass": true
+        },
+        {
+          "name": "quiz score",
+          "pass": true
+        },
+        {
+          "name": "quiz resets",
+          "pass": true
+        },
+        {
+          "name": "mobile navigation toggle",
+          "pass": true
+        },
+        {
+          "name": "no page horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "no broken internal links",
+          "pass": true
+        },
+        {
+          "name": "no script errors",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "view": "mobile"
+    },
+    {
+      "width": 1440,
+      "checks": [
+        {
+          "name": "28 chapters",
+          "pass": true
+        },
+        {
+          "name": "28 navigation links",
+          "pass": true
+        },
+        {
+          "name": "offline lab download",
+          "pass": true
+        },
+        {
+          "name": "full text search",
+          "pass": true
+        },
+        {
+          "name": "empty search result",
+          "pass": true
+        },
+        {
+          "name": "search clear",
+          "pass": true
+        },
+        {
+          "name": "dark theme",
+          "pass": true
+        },
+        {
+          "name": "completion tracking",
+          "pass": true
+        },
+        {
+          "name": "cache dependency scenario",
+          "pass": true
+        },
+        {
+          "name": "cache base scenario",
+          "pass": true
+        },
+        {
+          "name": "quiz requires selection",
+          "pass": true
+        },
+        {
+          "name": "quiz rejects incorrect answer",
+          "pass": true
+        },
+        {
+          "name": "quiz accepts correct answer",
+          "pass": true
+        },
+        {
+          "name": "quiz score",
+          "pass": true
+        },
+        {
+          "name": "quiz resets",
+          "pass": true
+        },
+        {
+          "name": "mobile navigation toggle",
+          "pass": true
+        },
+        {
+          "name": "no page horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "no broken internal links",
+          "pass": true
+        },
+        {
+          "name": "no script errors",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "view": "content"
+    }
+  ]
+}

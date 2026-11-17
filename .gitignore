@@ -1,0 +1,17 @@
+# Local runtime state and credentials
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+.state/
+.env
+.env.*
+!.env.example
+secrets/
+backups/
+native-export.*/
+*.dump
+*.log
+
+# Generated HTML, screenshots, and downloadable ZIPs are intentional deliverables.

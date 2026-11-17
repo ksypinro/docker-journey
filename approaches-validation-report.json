@@ -1,0 +1,111 @@
+{
+  "pages": 9,
+  "local_links_verified": 952,
+  "self_contained_pages": true,
+  "zip_roundtrip": true,
+  "all_pages_have_detailed_content": true,
+  "browser": [
+    {
+      "width": 1440,
+      "checks": [
+        {
+          "name": "one page title",
+          "pass": true
+        },
+        {
+          "name": "nine approach links",
+          "pass": true
+        },
+        {
+          "name": "correct selected page",
+          "pass": true
+        },
+        {
+          "name": "working outline",
+          "pass": true
+        },
+        {
+          "name": "detailed pros and cons",
+          "pass": true
+        },
+        {
+          "name": "previous and next navigation",
+          "pass": true
+        },
+        {
+          "name": "theme control",
+          "pass": true
+        },
+        {
+          "name": "mobile navigation opens",
+          "pass": true
+        },
+        {
+          "name": "copy preserves source",
+          "pass": true
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "no script errors",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "view": "desktop"
+    },
+    {
+      "width": 500,
+      "checks": [
+        {
+          "name": "one page title",
+          "pass": true
+        },
+        {
+          "name": "nine approach links",
+          "pass": true
+        },
+        {
+          "name": "correct selected page",
+          "pass": true
+        },
+        {
+          "name": "working outline",
+          "pass": true
+        },
+        {
+          "name": "detailed pros and cons",
+          "pass": true
+        },
+        {
+          "name": "previous and next navigation",
+          "pass": true
+        },
+        {
+          "name": "theme control",
+          "pass": true
+        },
+        {
+          "name": "mobile navigation opens",
+          "pass": true
+        },
+        {
+          "name": "copy preserves source",
+          "pass": true
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "no script errors",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "view": "mobile"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "offline_lab_checks": {
+    "all_descriptors_and_diff_ids_verified": true,
+    "two_layers_three_history_entries": true,
+    "replacement_visible": true,
+    "deleted_path_absent_from_merged_view": true,
+    "deleted_bytes_remain_in_lower_blob": true,
+    "recompression_changes_blob_digest": true,
+    "recompression_preserves_diff_id": true,
+    "config_only_change_changes_manifest_digest": true,
+    "config_only_change_preserves_layer_descriptors": true,
+    "changed_bytes_fail_original_digest": true
+  },
+  "repeat_build_identical": true,
+  "existing_destination_refused": true,
+  "sample": {
+    "sample_is_runnable": false,
+    "index_digest": "sha256:7aa8cb705e324add6d17d0f82da4c159a941d37e2871916ad501023986f87cb6",
+    "manifest_digest": "sha256:5d914bd81aced333b7d01f078f2dd33b13d199b62b411b49168e222a6c0a9821",
+    "config_digest": "sha256:629fcbecd7fb2cc555e45ee9bc1bd1eaf0922a0fcd6a43dd5479575db18691b9",
+    "layer_blob_digests": [
+      "sha256:9316ad870c785a2b89caa2f24cc81ca5ce1b2563cf823746b8a193bb0375a6b5",
+      "sha256:f28bcc1f21a4e80e7b9f53290e5b7a849a20faf183debba7275fb1a676c4a5c4"
+    ],
+    "diff_ids": [
+      "sha256:142a2e8a44738cd2da7336ab0f2b983f36aa21b4aa71848a6a3973eabcf21166",
+      "sha256:60875d5780da369ecb18675ba98ce5b16a2f9c4030f745be838213617fa0e0ca"
+    ],
+    "merged_files": {
+      "app/message.txt": "Hello from layer two\n"
+    },
+    "checks": {
+      "all_descriptors_and_diff_ids_verified": true,
+      "two_layers_three_history_entries": true,
+      "replacement_visible": true,
+      "deleted_path_absent_from_merged_view": true,
+      "deleted_bytes_remain_in_lower_blob": true,
+      "recompression_changes_blob_digest": true,
+      "recompression_preserves_diff_id": true,
+      "config_only_change_changes_manifest_digest": true,
+      "config_only_change_preserves_layer_descriptors": true,
+      "changed_bytes_fail_original_digest": true
+    }
+  }
+}

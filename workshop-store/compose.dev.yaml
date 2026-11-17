@@ -1,0 +1,6 @@
+# Optional source-edit loop. Keep base deployment immutable.
+services:
+  catalog:
+    volumes:
+      - ./services:/app/services:ro
+    command: [gunicorn, --reload, --bind, '0.0.0.0:8000', --workers, '1', --access-logfile, '-', 'services.catalog.app:app']

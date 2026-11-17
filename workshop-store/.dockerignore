@@ -1,0 +1,10 @@
+.git
+.venv*
+.state
+backups
+__pycache__
+*.pyc
+.env*
+tests
+README.md
+native-export.*
