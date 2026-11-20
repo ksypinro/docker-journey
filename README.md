@@ -12,7 +12,8 @@ Clone or download the repository, then open these HTML files in a browser. The d
 | --- | --- |
 | Complete 28-chapter tutorial | [docker-tutorial.html](docker-tutorial.html) |
 | 60-slide workshop presentation | [docker-workshop/index.html](docker-workshop/index.html) |
-| Presenter scripts and discussion prompts | [docker-workshop/presenter-notes.html](docker-workshop/presenter-notes.html) |
+| Presenter scripts, demo steps, and recovery instructions | [docker-workshop/presenter-notes.html](docker-workshop/presenter-notes.html) |
+| Command-by-command demonstration guide | [docker-workshop/demo-guide.html](docker-workshop/demo-guide.html) |
 | Participant setup and migration instructions | [docker-workshop/runbook.html](docker-workshop/runbook.html) |
 | Runnable pilot source | [workshop-store/README.md](workshop-store/README.md) |
 
@@ -55,7 +56,7 @@ python3 build_tutorial.py
 python3 docker-workshop/build_deck.py
 ```
 
-Both document generators use Python's standard library. The workshop generator reuses the included pilot screenshots. Its editable slide content lives in `docker-workshop/content.py` and `docker-workshop/editorial.py`.
+Both document generators use Python's standard library. The workshop generator reuses the included pilot screenshots. Its editable slide content lives in `docker-workshop/content.py` and `docker-workshop/editorial.py`. Detailed presenter procedures live in `docker-workshop/presenter.py`; the preparation checklist and phase map live in `docker-workshop/presenter-guide.html`. Regenerating the deck updates its inline presenter panel, both companion pages, and the workshop download bundle.
 
 ## Validation scope
 

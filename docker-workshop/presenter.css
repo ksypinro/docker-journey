@@ -1,0 +1,40 @@
+/* Shared by the inline presenter panel and the long-form companions. */
+.demo-procedure{border-top:1px solid #d5dbd0;margin-top:26px;padding-top:6px;min-width:0}
+.demo-procedure h4{font-size:16px;line-height:1.5;margin:0 0 8px;color:#273d30;font-weight:600}
+.demo-procedure ol{padding-left:23px;margin:16px 0}
+.demo-procedure li{padding-left:6px;margin:0 0 27px}
+.demo-procedure .expected{border-left:2px solid #94aa98;padding:8px 0 8px 13px;background:transparent}
+.demo-procedure pre,.session-guide pre{font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;padding:16px;background:#eef1e9;color:#263d2e;border:1px solid #dce2d6;max-width:100%;overflow:auto}
+.demo-procedure code{font:inherit}
+.demo-procedure .demo-links{font-size:13px}
+#notes-panel .demo-procedure pre{font-size:12px;padding:12px}
+#notes-panel .demo-procedure li{margin-bottom:24px}
+#notes-panel .demo-procedure h4{font-size:15px}
+.session-guide{max-width:1178px;margin:0 auto 45px;padding:30px 0;border-top:1px solid #c9d1c1}
+.session-guide h2{font:32px/1.3 Georgia,serif;margin:12px 0 24px}
+.session-guide h3{font-size:13px;text-transform:uppercase;letter-spacing:.8px;margin:30px 0 12px;color:#476b58}
+.session-guide p,.session-guide li{max-width:960px;color:#49554a}
+.session-guide li{margin-bottom:12px}
+.session-guide a{color:#476b58}
+.session-guide .guide-kicker{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#476b58}
+.guide-table{overflow:auto;margin:18px 0}
+.guide-table table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+.guide-table td,.guide-table th{text-align:left;vertical-align:top;border-bottom:1px solid #d6ddcf;padding:13px 16px 13px 0}
+.guide-table th{color:#476b58;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.guide-table td:first-child{min-width:108px}
+.note-layout>*{min-width:0}
+.note-text pre{max-width:100%}
+@media(max-width:1250px){.session-guide{margin-left:35px;margin-right:35px}}
+@media(max-width:520px){.session-guide{margin:0 20px 30px}.session-guide h2{font-size:28px}.demo-procedure pre{font-size:12px;padding:12px}.demo-procedure ol{padding-left:18px}}
+@media print{
+  .session-guide{margin:0;padding:0 0 20px;max-width:none;font-size:10.5px;line-height:1.45}
+  .session-guide h2{font-size:22px}.session-guide h3{font-size:11px;break-after:avoid}
+  .guide-table{overflow:visible}.guide-table table{font-size:9px}.guide-table tr{break-inside:avoid}
+  .note{break-inside:auto!important;break-before:page;break-after:auto!important}
+  .note .mini{display:none}.note-layout{display:block}
+  .note-text h3,.demo-procedure h4{break-after:avoid}
+  .demo-procedure{margin-top:16px}.demo-procedure h4{font-size:11px}
+  .demo-procedure pre,.session-guide pre{font-size:9px;line-height:1.5;overflow:visible;white-space:pre-wrap;break-inside:auto}
+  .demo-procedure li{break-inside:auto;margin-bottom:15px}
+  .demo-procedure .demo-links{display:none}
+}

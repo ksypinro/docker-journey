@@ -1,0 +1,57 @@
+<section class="session-guide" id="session-guide">
+  <p class="guide-kicker">Before you present</p>
+  <h2>A command-by-command teaching plan</h2>
+  <p>Use this companion as a rehearsal script and a live operating checklist. Every slide includes a teaching objective, its required starting state, numbered actions, commands where useful, expected observations, and a recovery path. Source walkthroughs deliberately precede execution; a note says when a demonstration must wait for a later slide.</p>
+  <h3>Session preparation</h3>
+  <ol>
+    <li>Use a dedicated local lab on macOS, native Linux, or Linux under WSL2. Have Python 3.12, PostgreSQL 17 client/server tools, Docker with Compose v2, Git, and curl installed. Use a recent curl supporting <code>--fail-with-body</code>. PostgreSQL tools must be on PATH in every terminal. Native Windows shells and remote Docker engines are outside this command sequence.</li>
+    <li>Keep the presentation and the application in separate browser tabs. The presentation is an HTML file. The running application is <code>http://127.0.0.1:3000</code>. Screenshots in the slides are captures; live checks happen against the app.</li>
+    <li>Rehearse the full journey before teaching. Initial package installation and image pulls need internet or a prepared cache. The native phase itself uses no containers. Choose the Desktop or native-rootful-Linux hybrid path at slide 30. Rootless Linux needs a different hybrid networking plan; do not improvise that path during class.</li>
+    <li>Use a fresh workshop data destination for the first migration. Existing native data is retained by the setup scripts, and existing container database tables cause the restore helper to refuse. Do not delete someone’s existing lab volumes to prepare a talk.</li>
+    <li>Keep one normal-user terminal per web server and a fourth for control commands. Do not run the native PostgreSQL server as root. Reserve host ports 3000, 8001, 8002, 5433, and 5434.</li>
+  </ol>
+  <h3>Obtain the project</h3>
+  <p>For a new checkout, run the following from the directory where you keep projects. If you already have this project, open its <code>workshop-store</code> folder instead. The downloaded pilot ZIP also contains that folder and needs no Git checkout.</p>
+  <pre><code>git clone https://github.com/ksypinro/docker-journey.git
+cd docker-journey/workshop-store
+pwd</code></pre>
+  <p>Open four terminal tabs and enter this same absolute directory in all four. Commands below assume that directory. Do not paste an entire slide’s commands before reading its instructions: some commands belong in different terminals, some deliberately fail, and some are optional.</p>
+  <div class="guide-table"><table><thead><tr><th>Terminal</th><th>Responsibility</th><th>Lifetime</th></tr></thead><tbody>
+    <tr><td>A · Catalog</td><td>Native Catalog, then the foreground Catalog container</td><td>Ctrl-C only when the handoff says to stop it</td></tr>
+    <tr><td>B · Orders</td><td>Native Orders</td><td>Remains up through the hybrid phase</td></tr>
+    <tr><td>C · Client</td><td>Native web server and API proxy</td><td>Remains up through the hybrid phase</td></tr>
+    <tr><td>D · Control</td><td>Database setup, builds, Compose, curl, SQL, smoke tests</td><td>All commands default to D unless a step says otherwise</td></tr>
+  </tbody></table></div>
+  <h3>The execution map</h3>
+  <p>Each row is a checkpoint. Complete the exit evidence before advancing. A source-only slide previews the next action; it does not require a running service until its procedure says so.</p>
+  <div class="guide-table"><table><thead><tr><th>Slides</th><th>What happens</th><th>Required exit evidence</th></tr></thead><tbody>
+    <tr><td><a href="#note-10">10–13</a></td><td>Check prerequisites, clear pilot overrides, explain native topology</td><td>Correct local tools and free reserved ports</td></tr>
+    <tr><td><a href="#note-14">14–18</a></td><td>Native databases → environments → schemas → three servers → contract test</td><td>Smoke PASS and saved original order under .state</td></tr>
+    <tr><td><a href="#note-19">19–21</a></td><td>Port conflict, environment inputs, VM/container comparison</td><td>Original native services remain healthy</td></tr>
+    <tr><td><a href="#note-22">22–33</a></td><td>Stop only Catalog → explain/build → launch one container → inspect → stop web tier</td><td>Hybrid smoke PASS; then all writers stopped, native DBs still running</td></tr>
+    <tr><td><a href="#note-38">34–39</a></td><td>Explain storage → export → stop native DBs → start two container DBs → restore → restart native apps</td><td>Original order matches and smoke PASS; stop native apps again</td></tr>
+    <tr><td><a href="#note-45">40–49</a></td><td>Review final model → remove temporary DB publications without -v → launch full Compose → inspect</td><td>Five running services, two successful jobs, preserved order, bounded isolation probes</td></tr>
+    <tr><td><a href="#note-52">50–56</a></td><td>Trace → stop Catalog → restore → stop Orders DB → restore → retry → replace → backup/restore</td><td>Healthy state between drills and original row recovered from the archive</td></tr>
+    <tr><td><a href="#note-57">57–60</a></td><td>Optional reload exercise → restore source/base config → final checks → retain-data cleanup</td><td>No demo source edit left behind; explicit stopped or resumed final state</td></tr>
+  </tbody></table></div>
+  <h3>How to deliver each demonstration</h3>
+  <ol>
+    <li><strong>Predict.</strong> State the caller, the target, the expected response, and the dependency being exercised. Invite one prediction before running the command.</li>
+    <li><strong>Execute.</strong> Show one action at a time. Keep long-running processes in their named terminals. A displayed shell block has no prompt characters to remove.</li>
+    <li><strong>Observe.</strong> Point to a specific status code, field, container ID, mount, or log line. A successful command is not automatically evidence of the intended application behavior.</li>
+    <li><strong>Explain.</strong> Use the presenter script and interpretation to connect the result to the boundary. Offer the expert question after beginners have seen the concrete result.</li>
+    <li><strong>Restore.</strong> Follow the recovery step before the next exercise. Never let an intentionally broken dependency silently become the next exercise’s starting state.</li>
+  </ol>
+  <h3>Conventions and evidence</h3>
+  <p>All passwords in this local pilot are public dummy teaching values. Paths such as <code>/absolute/path/printed/by/export-native.sh</code> and the restored database name must be replaced with actual output. Shell variables live in a terminal session; saved presenter evidence is loaded from files so later sessions can recover the key.</p>
+  <p>Slide 18 saves a known order and key in <code>.state/presenter-order.json</code> and <code>.state/presenter-key.txt</code>. Later checks compare the full stored record. The smoke test creates a new order on each run, so it does not by itself prove old data survived. Do not overwrite the original evidence to make a failed migration appear successful.</p>
+  <p>The main walkthrough keeps the project name <code>workshop-store</code> and port 3000. If you intentionally use a different project name or port, update all commands and direct URLs consistently. Helpers invoke Compose themselves, so use an exported <code>COMPOSE_PROJECT_NAME</code> for an isolated rehearsal rather than adding <code>-p</code> to only some commands.</p>
+  <h3>Timing and scope</h3>
+  <p>The slide timing labels describe approximately 145 minutes of rehearsed delivery. The expanded command procedures, audience questions, and typing practice can require roughly 3–4 hours plus breaks. Preinstall dependencies and budget additional time for slow pulls. Slides 27–29’s cache experiment, the internals probes, database replacement, and development reload can be assigned as extensions.</p>
+  <p>Production topics on slides 58–59 are a design discussion. The workshop does not publish an image, provision a cloud host, implement authentication, or promise independent disaster recovery. Its restore drill uses a separate database in the same PostgreSQL instance and leaves it available for inspection.</p>
+  <h3>If something goes wrong</h3>
+  <p>Pause at the failed checkpoint. Read the native terminal/log or <code>docker compose ps -a</code> and <code>docker compose logs --tail 60</code>. Identify the caller’s network context, verify its own dependency, and restore the known state before retrying. An intentionally failed write or HTTP 503 is labeled in its procedure. Cleanup uses <code>docker compose down</code> without <code>-v</code> so named-volume data remains.</p>
+  <p>During a presentation interruption, restore stopped dependencies with <code>docker compose start catalog orders-db</code> once the full stack exists, and undo any slide 57 source edit using its saved-file restoration block. During the earlier migration, use that slide’s specific rollback procedure instead.</p>
+  <h3>Technical references</h3>
+  <p>Use the per-slide references for deeper study. The command sequence follows the actual pilot source. Docker’s documentation explains <a href="https://docs.docker.com/compose/how-tos/startup-order/">startup dependency conditions</a>, <a href="https://docs.docker.com/engine/network/">network membership and publication</a>, and <a href="https://docs.docker.com/engine/storage/volumes/">volume lifecycle</a>.</p>
+</section>
